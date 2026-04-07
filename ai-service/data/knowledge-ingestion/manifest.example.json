@@ -1,0 +1,16 @@
+[
+  {
+    "source_type": "WEB",
+    "source_path": "https://www.rda.go.kr",
+    "title": "토마토 병해 관리 참고 페이지",
+    "crop_name": "토마토",
+    "disease_name": "잎마름병"
+  },
+  {
+    "source_type": "TEXT",
+    "source_path": "ai-service/data/knowledge-ingestion/samples/tomato-early-blight.txt",
+    "title": "토마토 겹무늬병 현장 메모",
+    "crop_name": "토마토",
+    "disease_name": "겹무늬병"
+  }
+]

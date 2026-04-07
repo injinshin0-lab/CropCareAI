@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cropcare-backend
+  profiles:
+    active: local
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+  jackson:
+    time-zone: Asia/Seoul
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+mybatis:
+  mapper-locations: classpath:/mappers/**/*.xml
+  type-aliases-package: com.cropcareai.backend.auth.model,com.cropcareai.backend.diagnosis.model,com.cropcareai.backend.chat.model,com.cropcareai.backend.knowledge.model
+  configuration:
+    map-underscore-to-camel-case: true
+
+app:
+  api-prefix: /api/v1
+  security:
+    jwt-secret: ${JWT_SECRET:please-set-jwt-secret-in-backend-env}
+    jwt-expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  ai-service:
+    base-url: ${AI_SERVICE_BASE_URL:http://127.0.0.1:8000}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  storage:
+    upload-dir: ${APP_UPLOAD_DIR:backend/uploads}
+  ocr:
+    enabled: ${APP_OCR_ENABLED:true}
+    command: ${APP_OCR_COMMAND:tesseract}
+    language: ${APP_OCR_LANGUAGE:kor+eng}
+    render-dpi: ${APP_OCR_RENDER_DPI:240}
+    tessdata-dir: ${APP_OCR_TESSDATA_DIR:}
+  seed:
+    user:
+      enabled: ${APP_SEED_USER_ENABLED:true}
+      email: ${APP_SEED_USER_EMAIL:}
+      password: ${APP_SEED_USER_PASSWORD:}
+      nickname: ${APP_SEED_USER_NICKNAME:일반 사용자}
+    admin:
+      enabled: ${APP_SEED_ADMIN_ENABLED:true}
+      email: ${APP_SEED_ADMIN_EMAIL:}
+      password: ${APP_SEED_ADMIN_PASSWORD:}
+      nickname: ${APP_SEED_ADMIN_NICKNAME:관리자}

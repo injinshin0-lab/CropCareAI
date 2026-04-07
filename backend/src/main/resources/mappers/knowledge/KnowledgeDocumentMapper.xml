@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cropcareai.backend.knowledge.mapper.KnowledgeDocumentMapper">
+    <resultMap id="KnowledgeDocumentResultMap" type="KnowledgeDocument">
+        <id property="id" column="id"/>
+        <result property="cropName" column="crop_name"/>
+        <result property="diseaseName" column="disease_name"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="sourceType" column="source_type"/>
+        <result property="sourcePath" column="source_path"/>
+        <result property="contentSummary" column="content_summary"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="KnowledgeDocumentColumns">
+        id, crop_name, disease_name, title, content, source_type, source_path, content_summary, created_at, updated_at
+    </sql>
+
+    <select id="findById" parameterType="long" resultMap="KnowledgeDocumentResultMap">
+        SELECT <include refid="KnowledgeDocumentColumns"/>
+        FROM knowledge_document
+        WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="KnowledgeDocumentResultMap">
+        SELECT <include refid="KnowledgeDocumentColumns"/>
+        FROM knowledge_document
+        ORDER BY updated_at DESC, id DESC
+    </select>
+
+    <select id="findRelevant" resultMap="KnowledgeDocumentResultMap">
+        SELECT <include refid="KnowledgeDocumentColumns"/>
+        FROM knowledge_document
+        WHERE LOWER(crop_name) = LOWER(#{cropName})
+          AND LOWER(disease_name) = LOWER(#{diseaseName})
+        ORDER BY updated_at DESC, id DESC
+        LIMIT #{limit}
+    </select>
+
+    <insert id="insert" parameterType="KnowledgeDocument" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO knowledge_document (
+            crop_name,
+            disease_name,
+            title,
+            content,
+            source_type,
+            source_path,
+            content_summary,
+            created_at,
+            updated_at
+        ) VALUES (
+            #{cropName},
+            #{diseaseName},
+            #{title},
+            #{content},
+            #{sourceType},
+            #{sourcePath},
+            #{contentSummary},
+            #{createdAt},
+            #{updatedAt}
+        )
+    </insert>
+
+    <update id="update" parameterType="KnowledgeDocument">
+        UPDATE knowledge_document
+        SET
+            crop_name = #{cropName},
+            disease_name = #{diseaseName},
+            title = #{title},
+            content = #{content},
+            source_type = #{sourceType},
+            source_path = #{sourcePath},
+            content_summary = #{contentSummary},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM knowledge_document
+        WHERE id = #{id}
+    </delete>
+</mapper>
